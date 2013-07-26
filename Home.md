@@ -1,6 +1,6 @@
 ## Welcome to the django-salesforce wiki!
 
-The goal of this project is to make using [Salesforce runner](http://salesforce.com/) as easy as possible within the [Django Web Framework](http://djangoproject.com)
+The goal of this project is to make using [Salesforce](http://salesforce.com/) as easy as possible within the [Django Web Framework](http://djangoproject.com)
 
 The high-level goals:
 * Plug-and-play integration
