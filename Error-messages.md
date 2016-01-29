@@ -1,5 +1,5 @@
 Help for some Error Messages
-============================
+----------------------------
 
 **Q:** `"...Error: Table 'my_sfdc_application.SomeTable' doesn't exist"` is reported on a line in program file like "...sqlite...", "...postgres..." or "...mysql...".
 
