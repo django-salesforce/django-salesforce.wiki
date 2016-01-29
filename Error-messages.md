@@ -11,4 +11,4 @@ Help for some Error Messages
   `sObject type 'SomeSObject' is not supported. ..."`
 
 * Typo in the `db_table` name that doesn't equal to object's `API Name` in Salesforce (e.g. missing "__c").  
-* The current user's permissions are insufficient for this sObject type.
+* The current user's permissions are insufficient for this sObject type. Some fields created by installed packages or by API calls can be set without permissions even for the System Administrator profile if he doesn't add permission himself.
