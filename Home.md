@@ -6,8 +6,8 @@
 - [Error messages](Error-messages) - How to understand some strange error messages
 - [Experimental Features](Experimental-Features) - dynamic authentization, multiple SF databases with Admin
 - [Foreign Key Support](Foreign-Key-Support) - queries based on fields of related tables, Many2Many relationships
-- [Introspection and Special Attributes of Fields](Introspection-and-Special-Attributes-of-Fields) - How to understand the database model exported by inspectdb or how to describe special Salesforce features manually in the model.
-- [SSL TLS settings and Saleforce.com](SSL-TLS-settings-and-Saleforce.com) - but a better solution it to upgrade SSL/TLS libraries and Python.
+- [Introspection and Special Attributes of Fields](Introspection-and-Special-Attributes-of-Fields) - How to understand the database model exported by inspectdb and how to exactly describe Salesforce by the the model.
+- [SSL TLS settings and Saleforce.com](SSL-TLS-settings-and-Saleforce.com), but a better solution it to upgrade SSL/TLS libraries and Python.
 
 ---
 ### Short notes
