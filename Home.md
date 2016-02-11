@@ -16,4 +16,4 @@ In both Django and Salesforce double underscores are significant, so to make cus
 `Last_Login = models.DateTimeField(db_column='Last_Login__c',max_length=40)`
 
 #### Faster tests
-The tests can be slow with Django 1.7 and 1.8, if the `default` database has many migrations and some are applied and a complex model of `salesforce` database is used, e.g. hundreds kB exported by inspectdb without pruning (`--table-filter=...`). This is fixed by Django 1.9 or many workarounds are described on the Internet for old Django.
+The tests can be slow with Django 1.7 and 1.8, if the `default` database has many migrations and some are applied and complex models for `salesforce` database are used, e.g. hundreds kB exported by inspectdb without pruning (`--table-filter=...`). This is fixed by Django 1.9 or many workarounds are described on the Internet for old Django.
