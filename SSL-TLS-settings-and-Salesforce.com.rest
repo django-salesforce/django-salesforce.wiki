@@ -14,7 +14,7 @@ Otherwise you will see the error message::
 
 ----
 
-The package `requests <http://python-requests.org>`__ doesn't provide an easy way
+**Details about obsoleted software**: The package `requests <http://python-requests.org>`__ doesn't provide an easy way
 to set the minimum required SSL/TLS version while ensuring use of the highest
 version that is available on both sides.
 (`requests issue 2118 <https://github.com/kennethreitz/requests/issues/2118>`__)
