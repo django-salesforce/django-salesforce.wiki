@@ -1,6 +1,6 @@
 **TL;DR**  
 
-If the critical update "Require TLS 1.1 or higher for HTTPS connections" is activated in your organization SFDC Setup (recommended), you  must upgrade django-salesforce to version 0.6.2.5 or you must add this setting to your project `settings.py`. ::
+If the critical update "Require TLS 1.1 or higher for HTTPS connections" is activated in your organization SFDC Setup, you  must **upgrade django-salesforce to** version **0.6.3 or** you must **add this setting** to your project `settings.py`. ::
 
         import ssl
         SF_SSL = {'ssl_version': ssl.PROTOCOL_SSLv23}
@@ -11,7 +11,7 @@ Otherwise you will see the error message::
                          Please use TLS 1.1 or higher when connecting to Salesforce using https.
         errorCode: UNSUPPORTED_CLIENT
 
-
+Because TLS >= 1.1 is recommended on production SFDC sites and required on sandboxes and also on production sites it will be activated after March 2017 automatically, all SF_SSL settings are removed in django-salesforce 0.7 and later.
 ----
 
 **Details about obsoleted software**: The package `requests <http://python-requests.org>`__ doesn't provide an easy way
