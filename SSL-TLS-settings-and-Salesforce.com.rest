@@ -11,7 +11,8 @@ Otherwise you will see the error message::
                          Please use TLS 1.1 or higher when connecting to Salesforce using https.
         errorCode: UNSUPPORTED_CLIENT
 
-Because TLS >= 1.1 is recommended on production SFDC sites and required on sandboxes and also on production sites it will be activated after March 2017 automatically, all SF_SSL settings are removed in django-salesforce 0.7 and later.
+Because TLS >= 1.1 is recommended on production SFDC sites and required on sandboxes and it will be activated also on production sites after March 2017 automatically, all SF_SSL settings are removed in django-salesforce 0.7+ as unimportant.
+
 ----
 
 **Details about obsoleted software**: The package `requests <http://python-requests.org>`__ doesn't provide an easy way
