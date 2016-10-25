@@ -23,4 +23,4 @@ Select the current user profile, click "Clone" (new name), to be cloned, click "
 
 **Q:** `LokupError: {"error":"unknown_error","error_description":"retry your request"}` or AuthenticationError (in django-salesforce 0.7+)
 
-* This is usually a [required TLS 1.1+ on Salesforce instance](http://salesforce.stackexchange.com/questions/139879): Production instance can work with TLS 1.0 (until spring 2017 if configured so), but the sandbox requires TLS 1.1+. You should upgrade Python to 2.7.9+ or 3.4+ or upgrade your SSL libs.
+* This is usually a [required TLS 1.1+ on Salesforce instance](http://salesforce.stackexchange.com/questions/139879): Production instances can work with TLS 1.0 until spring 2017 if configured so, but the sandboxes require TLS 1.1+. You should upgrade Python to 2.7.9+ or 3.4+ or upgrade your SSL libs.
