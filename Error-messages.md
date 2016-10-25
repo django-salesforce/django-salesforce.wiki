@@ -20,3 +20,7 @@ Many Salesforce error messages are clear enough or well explained in [SOAP API d
 * The message is clear - **change the password now**. If you use the Django service with a fixed user and password authentication, consider to set a separate user profile for that user with a password policy that never expires.
 Setup / Administer / Manage users / Profiles,
 Select the current user profile, click "Clone" (new name), to be cloned, click "Password Policies", edit "User passwords expire in" - "never expires". Assign the profile.
+
+**Q:** `LokupError: {"error":"unknown_error","error_description":"retry your request"}` or AuthenticationError (in django-salesforce 0.7+)
+
+* This is usually a [required TLS 1.1+ on Salesforce instance](http://salesforce.stackexchange.com/questions/139879): Production instance can work with TLS 1.0 (until spring 2017 if configured so), but the sandbox requires TLS 1.1+. You should upgrade Python to 2.7.9+ or 3.4+ or upgrade your SSL libs.
