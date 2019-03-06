@@ -20,6 +20,6 @@ The [Travis test configuration](django-salesforce/.travis.yml) relies on [encryp
 1. Add semantic version tag (`vX.Y.Z`) to final commit.
 2. Create draft GitHub release for the new tag.
 3. Upload release to PyPI
-4. Upload generated Zip and tarball files to draft release
+4. (optional) Upload generated *.whl files to draft release
 5. Add PyPI release URL to draft release
 6. Publish release
