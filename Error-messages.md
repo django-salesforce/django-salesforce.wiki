@@ -10,7 +10,7 @@ Many Salesforce error messages are clear enough or well explained in [SOAP API d
   
   
 **Q:** `SalesforceError: `**`INVALID_TYPE`**  
-&nbsp;`           ...`**`FROM`**` SomeSObject ...`  
+&nbsp; &nbsp; &nbsp;`           ...`**`FROM`**` SomeSObject ...`  
 `           sObject type 'SomeSObject' is not supported. ..."`
 
 * Typo in the `db_table` name that doesn't equal to object's `API Name` in Salesforce (e.g. missing "__c").  
