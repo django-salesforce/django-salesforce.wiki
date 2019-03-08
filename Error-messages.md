@@ -9,13 +9,15 @@ Many Salesforce error messages are clear enough or well explained in [SOAP API d
 * Missed to use the base class `salesforce.models.Model` instead of `django.db.models.Model` in that your model class.  
   
   
-**Q:** `SalesforceError: {'errorCode':`**`'INVALID_TYPE',`**` 'message': "...`**`FROM`**` SomeSObject ...`  
-  `sObject type 'SomeSObject' is not supported. ..."`
+**Q:** `SalesforceError: `**`'INVALID_TYPE',`**`  
+`           ...`**`FROM`**` SomeSObject ...`  
+`           sObject type 'SomeSObject' is not supported. ..."`
 
 * Typo in the `db_table` name that doesn't equal to object's `API Name` in Salesforce (e.g. missing "__c").  
 * The current user's permissions are insufficient for this sObject type. Some fields created by installed packages or by API calls can be set without permissions even for the System Administrator profile if he doesn't add permission himself.
 
-**Q:** `SalesforceError: {'errorCode':`**`'INVALID_OPERATION_WITH_EXPIRED_PASSWORD',`**`'message': "The users password has expired, you must call SetPassword before attempting any other API operations"}`
+**Q:** `SalesforceError: `**`INVALID_OPERATION_WITH_EXPIRED_PASSWORD`**`  
+`            The users password has expired, you must call SetPassword before attempting any other API operations`
 
 * The message is clear - **change the password now**. If you use the Django service with a fixed user and password authentication, consider to set a separate user profile for that user with a password policy that never expires.
 Setup / Administer / Manage users / Profiles,
