@@ -1,7 +1,9 @@
 Help for some Error Messages
 ----------------------------
 
-Many Salesforce error messages are clear enough or well explained in [SOAP API docs](https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#exception_code_topic), the same messages in the *Partner WSDL* and they are useful also for REST API. Following messages on the border between Salesforce and the application can be surprising:
+Many Salesforce error messages are fortunately clear enough or well explained in [SOAP API docs](https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_concepts_core_data_objects.htm#exception_code_topic) (the same messages are declared in the *Partner WSDL*) and they are useful also for REST API. Error messages created by django-salesforce are also easy, thanks to open source that they can be easier fixed.
+
+The following messages on the boundary between SFDC and the framework can be surprising:
 
 **Q:** `"...Error:`**`Table`**`'my_sfdc_application.SomeTable'`**`doesn't exist"`** is reported with a **dot before table name** in a different driver like "...sqlite...", "...postgres..." or "...mysql..." and the error is not a SalesforceError.
 
