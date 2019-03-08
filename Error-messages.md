@@ -9,7 +9,7 @@ Many Salesforce error messages are clear enough or well explained in [SOAP API d
 * Missed to use the base class `salesforce.models.Model` instead of `django.db.models.Model` in that your model class.  
   
   
-**Q:** `SalesforceError: `**`'INVALID_TYPE',`**`<br>  
+**Q:** `SalesforceError: `**`'INVALID_TYPE',`**  
 `           ...`**`FROM`**` SomeSObject ...`  
 `           sObject type 'SomeSObject' is not supported. ..."`
 
