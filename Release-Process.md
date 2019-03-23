@@ -1,3 +1,5 @@
+(internal Wiki for project developers)
+
 # django-salesforce Release Process
 
 This process is largely handled by @philchristensen, who holds the credentials for the following:
