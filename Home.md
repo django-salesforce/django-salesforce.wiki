@@ -7,7 +7,6 @@
 - [Experimental Features](Experimental-Features) - dynamic authentization, multiple SF databases with Admin
 - [Foreign Key Support](Foreign-Key-Support) - queries based on fields of related tables, Many2Many relationships
 - [Introspection and Special Attributes of Fields](Introspection-and-Special-Attributes-of-Fields) - How to understand the database model exported by inspectdb and how to exactly describe Salesforce by the the model.
-- [SSL TLS settings and Saleforce.com](SSL-TLS-settings-and-Saleforce.com), but a better solution is to upgrade SSL/TLS system libraries and Python.
 
 ### Important issues
 - [Tuning REQUESTS_MAX_RETRIES](https://github.com/django-salesforce/django-salesforce/issues/159) - A variable used in edge-cases that is difficult to describe, see this issue for more info.
