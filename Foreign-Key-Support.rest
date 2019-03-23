@@ -25,6 +25,8 @@ Querysets can be easily inspected whether they are correctly compiled to SOQL.
 You can compare the the query compiled to SOQL and to SQL::
 
     my_qs = Contact.objects.filter(my__little_more__complicated='queryset')
+    print(str(my_qs.query))       # that recognizes that the query should be compiled to SOQL
+
     print(my_qs.query.get_compiler('salesforce').as_sql())   # SOQL
     print(my_qs.query.get_compiler('default').as_sql())      # SQL
 
