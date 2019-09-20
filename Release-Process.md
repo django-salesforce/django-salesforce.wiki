@@ -25,3 +25,7 @@ The [Travis test configuration](django-salesforce/.travis.yml) relies on [encryp
 4. (optional) Upload generated *.whl files to draft release
 5. Add PyPI release URL to draft release
 6. Publish release
+
+## Testing PRs
+1. Follow the "command-line instructions" in the PR
+2. Push the new branch up to the origin
