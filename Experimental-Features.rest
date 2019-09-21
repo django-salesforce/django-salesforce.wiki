@@ -50,9 +50,9 @@ In this situation, if you don't need a static authorization at all, you can use 
      'HOST': 'https://your-site.salesforce.com',
  }
 
-A static SFDC connection can be specified with the data server URL in "HOST"
-Note that in this case we're not using the URL of the login server — the data
-server URL can be also used for login.
+A production web server usually doesn't require a static account, because it is not required for ``runserver`` and for ``migrate`` of the default non-salesforce database.
+
+An additional static SFDC connection (``USER`` and ``PASSWORD``) should be specified on a development machine, because it is required for ``inspectdb`` and ``makemigrations`` commands. The URL of the data server is good enough as ``HOST`` also for login. It should not be replaced by "login.salesforce.com" or "test.salesforce.com".
 
 An example is `Canvas Signed Request Authentication <https://developer.salesforce.com/docs/atlas.en-us.platform_connect.meta/platform_connect/canvas_app_signed_req_authentication.htm>`__ that is out of this scope. That allows to insert a frame related to the object displayed or edited on Salesforce web instance, restricted by permissions of the current user.
 
