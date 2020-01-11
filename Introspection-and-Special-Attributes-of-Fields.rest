@@ -68,23 +68,26 @@ can see the most complete form in the output of ``inspectdb``.
    such custom fields.
 
 
-SOAP API
---------
+SOAP API - Lead conversion
+--------------------------
 
--  **Accessing the Salesforce SOAP API** - There are some Salesforce actions that cannot or can hardly
-   be implemented using the generic relational database abstraction and the REST API.
-   For some of these actions there is an available endpoint in the old Salesforce API
-   (SOAP) that can be accessed using our utility module. In order to use that module,
-   you will need to install an additional dependency ::
+*  Lead conversion is currently implemented by SOAP API. It requires a package `beatbox`.
+   The preferred version can be installed by the command: ::
 
-     pip install beatbox    # depends on Python 2.7
+     pip install git+https://github.com/hynekcer/beatbox-davisagli.git@7f628a789cba#egg=beatbox
 
-   Here is an example of usage with ``Lead`` conversion ::
+   (This clone is compatible with Python 2.7 and Python >= 3.4, thread safe with support for multiple databases.)
+
+   Here is a minimal example of usage with ``Lead`` conversion: ::
 
      from salesforce.utils import convert_lead
 
      lead = Lead.objects.all()[0]
      response = convert_lead(lead)
+
+   It accepts all optional parameters ``accountId``, ``contactId``, ``doNotCreateOpportunity``, ``opportunityName``,
+   ``overwriteLeadSource``, ``ownerId``, ``sendNotificationEmail`` that are described in Salesforce
+   SOAP API documentation `convertLead() <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_convertlead.htm>`__. The output object dictrionary keys are is described in `LeadConvertResult <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_convertlead_leadconvertresult.htm#topic-title>`__. Two examples with django-salesforce can be found in a `test for convert_lead() <https://github.com/django-salesforce/django-salesforce/blob/master/salesforce/tests/test_utils.py>`__.
 
    All usual
    `additional parameters <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_calls_convertlead.htm>`__
@@ -100,6 +103,3 @@ SOAP API
    should not be empty at the time of conversion. Follow the
    `instructions <http://www.python.org/https://help.salesforce.com/apex/HTViewHelpDoc?id=customize_mapleads.htm>`__
    for more details.
-
-   If you're converting leads while using dynamic authentication (to forward client-side
-   SFDC credentials) you will want to be aware of `this bug <https://github.com/django-salesforce/django-salesforce/issues/106>`__.
