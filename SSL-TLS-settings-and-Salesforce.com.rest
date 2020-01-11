@@ -1,6 +1,0 @@
-This page is obsoleted.
-
-It was about a temporary reinforcement of security in January 2015 when the usual security settings in other software were not strong enough for the security threats at that time, namely neither by Python, requests or SFDC.
-
-The old content is in the history.
-
