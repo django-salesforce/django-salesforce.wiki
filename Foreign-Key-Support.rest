@@ -1,10 +1,10 @@
 Foreign Key Support
--------------------
+===================
 
 **Foreign key filters** are possible from child to parent without any known restriction,
-   in many levels, including foreign keys between custom models or mixed builtin
-   and custom models, also filters where the same model is used multiple times,
-   e.g. filter Account objects by a field of their parent Account.
+in many levels, including foreign keys between custom models or mixed builtin
+and custom models, also filters where the same model is used multiple times,
+e.g. filter Account objects by a field of their parent Account.
 
 Example::
 
@@ -56,4 +56,4 @@ type is supported::
     parent_object = parent_model.objects.get(pk=note.parent_id)
     assert note.parent_type == 'Contact'
 
-Example of ``Note`` model is in `salesforce.testrunner.example.models.Note`.
+Example of ``Note`` model is in ``salesforce.testrunner.example.models.Note``.
