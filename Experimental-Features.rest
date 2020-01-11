@@ -1,3 +1,22 @@
+Models template
+---------------
+It is useful to can update the latest field by introspection and still to restrict which fields are in the mode.
+One possible solution are "models template". It is a models file from introspection by ``inspectdb`` where the line ``from salesforce import models`` is replaced by ``from salesforce import models_template as models`` and that file is usually renamed to ``models_template.py``. Then a very simple model can be created ::
+
+    from salesforce import models
+    from . import models_template
+
+    class Organization(models.Model):
+        # all fields are copied dynamically
+        class Meta:
+            db_table = 'Organization'
+            dynamic_field_patterns = models_template, ['last_modified_date', '-last_.*', '.*']
+
+This will create a model Organization with the field 'last_modified_date' and all fields except other fields that
+start with string "last\_" like "last_modified_by_id" or "last_viewed_date" etc. The patterns must match from the beginning to the end of field name and therefore a wild card at the end must be explicit ``.*``. All patterns that starts with minus will disable the pattern and stop the search. A very short example is in ``salesforce/testrunner/example/models.py`` and a more complete example with a full models template is in ``tests/inspectdb/dependent_model/`` directory.
+The line ``dynamic_field_patterns = ...`` can be used also as a hotfix to add some new fields without writing
+
+
 Configurable authentication/authorization methods
 -------------------------------------------------
 The same user can get a token for access restricted for different scopes. It is configured in the control panel and selected by client_id (CONSUMER_KEY in this package). The necessary selected scopes are "api" or "full". There is currently no known difference between these scopes for django-salesforce, only by the user and all authorization is done on the Salesforce side. Therefore the term "authorization" is used here and "authentication" would be also correct.
