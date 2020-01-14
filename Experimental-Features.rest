@@ -10,7 +10,11 @@ One possible solution are "models template". It is a models file from introspect
         # all fields are copied dynamically
         class Meta:
             db_table = 'Organization'
-            dynamic_field_patterns = models_template, ['last_modified_date', '-last_.*', '.*']
+            dynamic_field_patterns = models_template, [
+                'last_modified_date',
+                '-last_.*',
+                '.*'
+            ]
 
 This will create a model Organization with the field 'last_modified_date' and all fields except other fields that
 start with string "last\_" like "last_modified_by_id" or "last_viewed_date" etc. The patterns must match from the beginning to the end of field name and therefore a wild card at the end must be explicit ``.*``. All patterns that starts with minus will disable the pattern and stop the search. A very short example is in ``salesforce/testrunner/example/models.py`` and a more complete example with a full models template is in ``tests/inspectdb/dependent_model/`` directory.
