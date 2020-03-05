@@ -11,7 +11,7 @@
 ### Important issues
 - [Tuning REQUESTS_MAX_RETRIES](https://github.com/django-salesforce/django-salesforce/issues/159) - A variable used in edge-cases that is difficult to describe, see this issue for more info.
 - [Excluding Empty Strings](https://github.com/django-salesforce/django-salesforce/issues/143) - An issue that results from the leaky abstraction between Salesforce and an RDBMS.
-- [Converting Leads](Introspection-and-Special-Attributes-of-Fields#soap-api) - Converting leads is not directly supported by the Salesforce REST interface, but an included helper function can use beatbox and the SOAP interface.
+- [Converting Leads](Introspection-and-Special-Attributes-of-Fields#soap-api---lead-conversion) - Converting leads is not directly supported by the Salesforce REST interface, but an included helper function can use beatbox and the SOAP interface.
 
 ---
 ### Short notes
