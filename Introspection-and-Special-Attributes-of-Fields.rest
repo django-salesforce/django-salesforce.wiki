@@ -11,18 +11,28 @@ can see the most complete form in the output of ``inspectdb``.
 
      last_modified_date = models.DateTimeField(sf_read_only=models.READ_ONLY)
 
--  **Defaulted on create** - Some Salesforce fields have a dynamic default value
-   that is not exported by API and assigned by SF only if the field is
-   omitted when a new object is inserted. This mechanism is not used by SF
-   if the value is ``None``. It is even not accepted for not *nillable* fields
-   by Salesforce, while the missing
-   value is ok. Django-salesforce supports it by a special default value
-   ``model.BooleanField(default=models.DEFAULTED_ON_CREATE)``. That means "let
-   it to Salesforce". This is useful for all fields marked by attribute
-   *defaultedOnCreate* in Salesforce. For example the current user of
-   Salesforce is assigned to ``owner`` field if no concrete user is  assigned,
-   but ``None`` would be rejected. All boolean fields have different default values
-   according to current ``Checked/Unchecked`` preferences.
+-  **Defaulted on create** `[1] <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/access_for_fields.htm>`_
+   is a property of a field in Salesforce API implemented by Django-salesforce. Some Salesforce fields have a dynamic
+   default value that depends on circumstances.
+   For example an ``owner`` field of an ``Account`` is assigned to the current Salesforce user or other user configured
+   in Salesforce. The field ``Owner`` must be completely omitted in API request if the new object should be created
+   with that smart unknown default value. It can not be ``None`` (None in Python is a NULL in Salesforce API) and
+
+   Django-salesforce supports that by a special default value ``default=model.DEFAULTED_ON_CREATE``
+   e.g. ``models.BooleanField(default=models.DEFAULTED_ON_CREATE)``.
+   
+   It works excellently with Text field (CharField in Django) and similar fields, Picklist (CharField with a "choice=") and
+   Checkbox (BooleanField). Some field types are currently problematic with DEFAULTED_ON_CREATE in new Django versions
+   until it will be fixed, but fortunately not every user need all features together:.
+
+   * If you only read the field, you can set ``sf_read_only=models.READ_ONLY``
+   * If you don't need a "super-smart" Salesforce default value, you can set a normal ``default=some_value`` or
+     ``default=your_function_for default`` or set ``null=False`` and a meaningful value must be provided for every new
+     object.
+   * If you don't need to set the value in a new object, but it is useful to can change it later, you can set
+     ``sf_read_only=models.NOT_CREATEABLE`` and ``null=True``, and the initial null will be not passed to Salesforce.
+
+   Boolean fields have different default values according to current ``Checked/Unchecked`` preferences.
 
 -  **Comments fo fields**
 
@@ -103,3 +113,9 @@ SOAP API - Lead conversion
    should not be empty at the time of conversion. Follow the
    `instructions <http://www.python.org/https://help.salesforce.com/apex/HTViewHelpDoc?id=customize_mapleads.htm>`__
    for more details.
+
+----
+
+Links:
+
+[1] `Field properties in Salesfroce API <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/access_for_fields.htm>`_: ``defaultedOnCreate`` and ``nillable``
