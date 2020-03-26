@@ -22,12 +22,11 @@ can see the most complete form in the output of ``inspectdb``.
    e.g. ``models.BooleanField(default=models.DEFAULTED_ON_CREATE)``.
    
    It works excellently with Text field (CharField in Django) and similar fields, Picklist (CharField with a "choice=") and
-   Checkbox (BooleanField). Some field types are currently problematic with DEFAULTED_ON_CREATE in new Django versions
-   until it will be fixed, but fortunately not every user need all features together:.
+   ForeignKey, all numeric fields, Checkbox (BooleanField). The default object ``models.DEFAULTED_ON_CREATE`` can not be currently used with DateTimeField, DateField, TimeField, but fortunately users do not need all features together and an acceptable solution depends on user's preferences:.
 
    * If you only read the field, you can set ``sf_read_only=models.READ_ONLY``
    * If you don't need a "super-smart" Salesforce default value, you can set a normal ``default=some_value`` or
-     ``default=your_function_for default`` or set ``null=False`` and a meaningful value must be provided for every new
+     ``default=your_function_for_default_value`` or set ``null=False`` and a meaningful value must be provided for every new
      object.
    * If you don't need to set the value in a new object, but it is useful to can change it later, you can set
      ``sf_read_only=models.NOT_CREATEABLE`` and ``null=True``, and the initial null will be not passed to Salesforce.
