@@ -18,3 +18,5 @@ It is normal that an `.exclude(field='text')` will select exactly opposite rows 
   Required fields with null=False are easy because they contain only non-empty values. An interesting combination is a optional field that is written as `models.CharField(default='')`
 
 * Fields defined as a formula are different because the formula can return a null or an empty string, but not a value that is a null and an empty string at the same time.
+
+* More info is in an issue [Excluding Empty Strings](https://github.com/django-salesforce/django-salesforce/issues/143) - An issue that results from the leaky abstraction between Salesforce and an RDBMS.
