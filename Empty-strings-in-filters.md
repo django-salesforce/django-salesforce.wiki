@@ -1,4 +1,4 @@
-**The empty string `''`** and the **NULL** (None in Python) are **the same in Salesforce SOQL**, but it is very different from normal SQL in Django filters.  
+**The empty string `''`** and the **NULL** (None in Python) are **the same in a Salesforce database and in SOQL**, but it is very different from normal SQL in Django filters.  
 
 Therefore **never use a negative filter .exclude() with an empty string.**, e.g never use **`Contact.objects.exclude(first_name='')`** because this is true for all rows: `FirstName != '' OR FirstName = NULL`.
 
