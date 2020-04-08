@@ -1,21 +1,37 @@
-<style type="text/css">
-h1 {color:red;}
+**The empty string `''`** and the **NULL** (None in Python) are **the same in a Salesforce database text field and in SOQL**. This is very different from normal SQL used in Django filters. It has one important consequence:
 
-p {color:blue;}
-</style>
+<h3>Never use a negative filter .exclude() with an empty string.</h3>
 
-**The empty string `''`** and the **NULL** (None in Python) are **the same in a Salesforce database and in SOQL**, but it is very different from normal SQL in Django filters.  
+e.g. **Never use `Contact.objects.exclude(first_name='')`** because the following expression is true in SOQL for all rows: `FirstName != '' OR FirstName = NULL`.
 
-Therefore **never use a negative filter .exclude() with an empty string.**, e.g never use **`Contact.objects.exclude(first_name='')`** because this is true for all rows: `FirstName != '' OR FirstName = NULL`.
+<h3>The preferred way is:</h3>
 
-It is normal that an `.exclude(field='text')` will select exactly opposite rows than `.filter(field='text')`, that all other values including a NULL value. But because the NULL and empty string are the same then would select really all without excluding anything. A filter with negative Q object **`.filter(~Q(last_name=''))`** is the same as **`.exclude(last_name='')`**.
+**`Contact.objects.exclude(first_name__gt='')`**
 
-<h4> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; all variants in the same column are the same</h3>
+but more correct variants are possible.
+
+----
+
+**Explained in detail**
+
+It is normal that an `.exclude(field='text')` will select in Django exactly opposite rows than are selected by `.filter(field='text')`. That is including a NULL value. But because the NULL and empty string are the same then would select really all without excluding anything.
+
+| Expression in SQL /SOQL | meaning in SQL                 | meaning in SOQL                              |
+|-------------------------|--------------------------------|----------------------------------------------|
+| `FirstName = 'text'`    | values 'text' exactly          | values 'text' exactly                        |
+| `FirstName = ''`        | values '' exactly              | values NULL (because `''` are saved as NULL) |
+| `FirstName != 'text'`   | non null values except 'text'  | values except 'text' plus NULL               |
+| `FirstName != ''`       | non null values except ''      | all non-empty values                         |
+
+ A filter with negative Q object **`.filter(~Q(last_name=''))`** is the same as **`.exclude(last_name='')`**.
+
+<h4> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+ All variants in the same column are equivalent (surprisingly)</h4>
 
 
-| positive                  | negative           |
-|---------------------------|--------------------|
-|`.filter(first_name='')`   | **`.filter(first_name__gt='')`** &nbsp; this is a recommended way<br/><br/> ~~`.exclude(first_name='')`~~ this is incorrect because it selects all rows  |
+| positive                  | negative                                                                 |
+|---------------------------|--------------------------------------------------------------------------|
+|`.filter(first_name='')`   | **`.filter(first_name__gt='')`** &nbsp; this is the recommended way<br/><br/> ~~`.exclude(first_name='')`~~ this is incorrect because it selects all rows  |
 |`.filter(first_name=None)` | `.exclude(first_name=None)` <br><br> `.filter(first_name__isnull=False)` |
 
 <h3>Notes:</h3>
