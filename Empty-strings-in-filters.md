@@ -23,7 +23,7 @@ It is normal that an `.exclude(field='text')` will select in Django exactly oppo
 | `FirstName != 'text'`   | non null values except 'text'  | values except 'text' plus NULL               |
 | `FirstName != ''`       | non null values except ''      | all non-empty values                         |
 
- A filter with negative Q object **`.filter(~Q(last_name=''))`** is the same as **`.exclude(last_name='')`**.
+ A filter with a negative Q object **`.filter(~Q(last_name=''))`** is the same as **`.exclude(last_name='')`**.
 
 <h4> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
  All variants in the same column are equivalent (surprisingly)</h4>
