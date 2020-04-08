@@ -1,41 +1,53 @@
 Some Salesforce fields can not be fully used without special attributes. You
-can see the most complete form in the output of ``inspectdb``.
+can see the most complete form in the output of ``inspectdb --database=salesforce``.
+The following examples expect that they are located in a module ``models.py`` of your application and that it starts with
+a line ``from salesforce import models`` and it is created by ``inspectdb`` or written manually. 
 
--  **sf_read_only** - Some fields require this special attributes to make the
-   model writable. Some fields are completely read only (``READ_ONLY``)
-   or insertable only but can not be later updated (``NOT_UPDATEABLE``) or
-   updateable only but can not be specified on insert (``NOT_CREATEABLE``).
+-  **sf_read_only=...** - Some fields require this special attributes to make the
+   model writable:
+
+   - ``models.READ_ONLY`` Field is completely read only
+   - ``models.NOT_UPDATEABLE`` Filed is insertable only but can not be later updated
+   - ``models.NOT_CREATEABLE`` Field is updateable only but can not be specified on insert.
    Examples of such fields are: automatically updated fields "last_modified_by" and
    "last_modified_date" or fields defined by a formula like "name" of contact,
-   given by "first_name" and "last_name". Example::
+   given by fields "first_name" and "last_name". Example::
 
      last_modified_date = models.DateTimeField(sf_read_only=models.READ_ONLY)
 
--  **Defaulted on create** `[1] <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/access_for_fields.htm>`_
-   is a property of a field in Salesforce API implemented by Django-salesforce. Some Salesforce fields have a dynamic
-   default value that depends on circumstances.
+-  **default=models.DEFAULTED_ON_CREATE**
+   "If no other value is specified when created, a default value is supplied." `[1] <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/access_for_fields.htm>`_
+   This default value can depend on many circumstances in Salesforce that can not be predicted exactly by Python
+   code. Therefore an object ``models.DEFAULTED_ON_CREATE`` is used that is replaced by a surrogate object of correct type
+   and suitable value that will be finally also replaced by a real value be assigned by Salesforce. If the model is saved
+   to a default non-salesforce database or if the new model is edited first by a web form then a value from the surrogate
+   object is used as a normal default.
+
    For example an ``owner`` field of an ``Account`` is assigned to the current Salesforce user or other user configured
-   in Salesforce. The field ``Owner`` must be completely omitted in API request if the new object should be created
-   with that smart unknown default value. It can not be ``None`` (None in Python is a NULL in Salesforce API) and
+   by Salesforce. The field ``OwnerId`` is completely omitted in API request if the new object should be created
+   with that smart unknown default value. It doesn't work this way with a ``None`` value.::
 
-   Django-salesforce supports that by a special default value ``default=model.DEFAULTED_ON_CREATE``
-   e.g. ``models.BooleanField(default=models.DEFAULTED_ON_CREATE)``.
+      owner = models.ForeignKey(User, on_delete=..., default=models.DEFAULTED_ON_CREATE)
+
+   Internal values created by a plain DEFAULTED_ON_CREATE surrogate are 0, 0., Decimal('0'), False, '' or date(1700, 1, 1),
+   the one that is right by the Field type. If these values are not good or the right value is
+   known by introspection than a value is assigned by a class ``models.DefaultedOnCreate``::
+
+      is_active = models.BooleanField(default=models.DefaultedOnCreate(True))
+
+   The value can be a callable, similarly to a callable used as a normal default.::
+
+      from django.utils.timezone import now
+      class SomeModel(...):
+          timestamp = models.DateTimeField(default=models.DefaultedOnCreate(now))
+      
    
-   It works excellently with Text field (CharField in Django) and similar fields, Picklist (CharField with a "choice=") and
-   ForeignKey, all numeric fields, Checkbox (BooleanField). The default object ``models.DEFAULTED_ON_CREATE`` can not be currently used with DateTimeField, DateField, TimeField, but fortunately users do not need all features together and an acceptable solution depends on user's preferences:.
-
-   * If you only read the field, you can set ``sf_read_only=models.READ_ONLY``
-   * If you don't need a "super-smart" Salesforce default value, you can set a normal ``default=some_value`` or
-     ``default=your_function_for_default_value`` or set ``null=False`` and a meaningful value must be provided for every new
-     object.
-   * If you don't need to set the value in a new object, but it is useful to can change it later, you can set
-     ``sf_read_only=models.NOT_CREATEABLE`` and ``null=True``, and the initial null will be not passed to Salesforce.
-
-   Boolean fields have different default values according to current ``Checked/Unchecked`` preferences.
+   It all works with all fields and really excellently with Text field (CharField in Django) and similar fields, Picklist
+   (CharField with a "choice=") Lookup field (ForeignKey), all numeric fields, Checkbox (BooleanField).
 
 -  **Comments fo fields**
 
-   - **``# Reference to tables [...]``**
+   - **# Reference to tables [...]**
      Some builtin foreign keys are references to more tables. The class of first
      table is used in the exported ``ForeignKey`` and all tables are listed in
      the comment. Any of them can be used instead.::
@@ -43,12 +55,14 @@ can see the most complete form in the output of ``inspectdb``.
        class AccountHistory(SalesforceModel):
            created_by = models.ForeignKey(User) # Reference to tables [SelfServiceUser, User]
 
-   - **``# Master Detail Relationship *``** The asterisk denotes a master-detail
-         relationship recognized only by cascade delete attribute as it is usual between bultin
-         SF objects. Relations from custom objects are marked explicitely as primary
-         or secondary master-detail by ``'0'`` or ``'1'`` instead of ``'*'``.
-         All cascade delete is done on the SFDC side, therefore they are exported with
-         ``on_delete=models.DO_NOTHING``.
+   - **# Master Detail Relationship** **\***
+     (The asterisk denotes a master-detail.)
+
+     This relationship is recognized only by cascade delete attribute as it is usual between builtin
+     SF objects. Relations from custom objects are marked explicitely as primary
+     or secondary master-detail by ``'0'`` or ``'1'`` instead of ``'*'``.
+     All cascade delete is done on the SFDC side, therefore they are exported with
+     ``on_delete=models.DO_NOTHING``.
 
 -  **Partial Database Introspection with inspectdb** Tables that are exported into a
    Python model can be restricted by regular expression::
@@ -113,6 +127,20 @@ SOAP API - Lead conversion
    `instructions <http://www.python.org/https://help.salesforce.com/apex/HTViewHelpDoc?id=customize_mapleads.htm>`__
    for more details.
 
+## Compatibility with a default local database or with web forms.
+   * If you only read the field, you can set ``sf_read_only=models.READ_ONLY``
+   * If you don't need a "super-smart" Salesforce default value, you can set a normal ``default=some_value`` or
+     ``default=your_function_for_default_value`` or set ``null=False`` and a meaningful value must be provided for every new
+     object.
+   * If you don't need to set the value in a new object, but it is useful to can change it later, you can set
+     ``sf_read_only=models.NOT_CREATEABLE`` and ``null=True``, and the initial null will be not passed to Salesforce.
+
+
+
+Models exported by ``inspectdb`` are optimized for the best compatibility with standard Salesforce. If you prefer more a compatibility with local non-Salesforce database then the following is important:
+
+ The default date and time-stamp January 1, 1700 12:00 UTC is really strange if it would be saved into a local database.
+   (the smallest possible time-stamp that is the same valid date in all time zones) possible  defau
 ----
 
 Links:
