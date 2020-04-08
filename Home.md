@@ -2,7 +2,7 @@
 
 ### Wiki Contents
 
-- [Empty strings in .filter and .exclude](Empty-strings-in-filters) - How to exclude empty strings in queries etc.
+- [Empty strings in .filter() and .exclude()](Empty-strings-in-filters) - How to exclude empty strings in queries etc.
 - [Error messages](Error-messages) - How to understand some strange error messages
 - [Experimental Features](Experimental-Features) - dynamic authentization, multiple SF databases with Admin
 - [Foreign Key Support](Foreign-Key-Support) - queries based on fields of related tables, Many2Many relationships
@@ -16,8 +16,7 @@
 ### Short notes
 
 #### Field Naming Conventions
-In both Django and Salesforce double underscores are significant for different purposes, so to make custom fields work in Django, be sure to specify the `db_column` argument in the model field definition, i.e.  
-&nbsp; &nbsp; `Last_Login = models.DateTimeField(db_column='Last_Login__c', max_length=40)`
+In both Django and Salesforce double underscores are significant for different purposes, so to make custom fields work in Django, be sure to specify the `db_column` argument in the model field definition, i.e.  &nbsp; `Last_Login&nbsp;= models.DateTimeField(db_column='Last_Login__c', max_length=40)`
 
 #### Faster migrations and tests
 Every run of `makemigrations` requires a login to the database. It significantly slower for Salesforce than for a local database, even for small models, but this time fortunately will now grow. The tests can slow down with Django, if the `default` database has many migrations and some are applied and complex models for `salesforce` database are used, e.g. hundreds kB exported by inspectdb without pruning (`makemigrations`  `list of used tables only` or  `--table-filter=table_filter_regexp` `...`). Many other general workarounds are described on the Internet for Django, e.g. merging of old migrations.
