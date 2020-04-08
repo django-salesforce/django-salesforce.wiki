@@ -8,7 +8,7 @@ e.g. **Never use `Contact.objects.exclude(first_name='')`** because the followin
 
 **`Contact.objects.exclude(first_name__gt='')`**
 
-but more correct variants are possible.
+More correct variants are possible for Salesforce only, but if the code should work equally with other databases, this is preferred.
 
 ----
 
@@ -26,7 +26,7 @@ It is normal that an `.exclude(field='text')` will select in Django exactly oppo
  A filter with a negative Q object **`.filter(~Q(last_name=''))`** is the same as **`.exclude(last_name='')`**.
 
 <h4> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
- All variants in the same column are equivalent (surprisingly)</h4>
+ All variants in the same column are equivalent</h4>
 
 
 | positive                  | negative                                                                 |
