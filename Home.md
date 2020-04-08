@@ -16,8 +16,8 @@
 ### Short notes
 
 #### Field Naming Conventions
-In both Django and Salesforce double underscores are significant, but differently, so to make custom fields work in Django, be sure to specify the `db_column` argument in the model field definition, i.e.
-`Last_Login = models.DateTimeField(db_column='Last_Login__c',max_length=40)`
+In both Django and Salesforce double underscores are significant for different purposes, so to make custom fields work in Django, be sure to specify the `db_column` argument in the model field definition, i.e.  
+&nbsp; &nbsp; `Last_Login = models.DateTimeField(db_column='Last_Login__c', max_length=40)`
 
-#### Faster tests
-The tests can be slow with Django 1.7 and 1.8, if the `default` database has many migrations and some are applied and complex models for `salesforce` database are used, e.g. hundreds kB exported by inspectdb without pruning (`--table-filter=...`). This is fixed by Django 1.9 or many workarounds are described on the Internet for old Django.
+#### Faster migrations and tests
+Every run of `makemigrations` requires a login to the database. It significantly slower for Salesforce than for a local database, even for small models, but this time fortunately will now grow. The tests can slow down with Django, if the `default` database has many migrations and some are applied and complex models for `salesforce` database are used, e.g. hundreds kB exported by inspectdb without pruning (`makemigrations`  `list of used tables only` or  `--table-filter=table_filter_regexp` `...`). Many other general workarounds are described on the Internet for Django, e.g. merging of old migrations.
