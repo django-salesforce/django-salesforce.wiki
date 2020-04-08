@@ -84,7 +84,7 @@ Running inspectdb
    Python model can be restricted by a regular expression or by a list of table names::
 
      python manage.py inspectdb --database=salesforce --table-filter="Contact$|Account"
-     python manage.py inspectdb --database=salesforce Account AccountHistory AccountSomethingCustom__c Contact 
+     python manage.py inspectdb --database=salesforce Account AccountHistory Contact 
 
    In this example, inspectdb will only export models for tables with exact
    name ``Contact`` and all tables that are prefixed with ``Account``. This
