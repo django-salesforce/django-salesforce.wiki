@@ -33,3 +33,8 @@ Select the current user profile, click "Clone" (new name), to be cloned, click "
 Some parts of error messages are translated to end user languages by SFDC if the database is configured with a dynamic authentization by end user's Oauth token. The following example message is a case that a Spanish end user doesn't have permission to create a Campaign because a checkbox "Marketing User" is not check in her user configuration.  
 `SalesforceError: CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY` / ` entity type cannot be inserted: Campaña`  
 Campaign = Campaña (Spanish) (This could be eventually fixed by adding some context from Django to error messages, but it will be redundant for English that is much more frequent language for a database connection user.)
+
+**Q:** `ImproperlyConfigured: Application labels aren't unique, duplicates: salesforce`  
+in Django registry if `django-allauth` is installed.
+
+This can be very easily fixed with django-salesforce >= 1.0 by writing `'salesforce.auth.SalesforceDb'` to `INSTALLED_APPS` instead of simple `'salesforce'` or by instructions in issue #212. (The conflict of django-allauth against many packages is a frequent issue, not specific to Salesforce.)
