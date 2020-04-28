@@ -39,7 +39,9 @@ in Django registry if `django-allauth` is installed.
 
 This can be very easily fixed with django-salesforce >= 1.0 by writing `'salesforce.auth.SalesforceDb'` to `INSTALLED_APPS` instead of simple `'salesforce'` or by instructions in issue #212. (The conflict of django-allauth against many packages is a frequent issue, not specific to Salesforce.)
 
-**Q:** `AssertionError: Too complicated queryset.update(). Rewrite it by two querysets. See the wiki about errors`
+<h4>Q: AssertionError: Too complicated queryset.update()</h4>
+
+`AssertionError: Too complicated queryset.update(). Rewrite it by two querysets. See the wiki about errors`
 
 More complicated queries with related tables are supported only by evaluating the queryset before applying `.update()` or `.delete()` methods.
 Instead of `complicated_queryset.update(field_1=value1,...)` use a more verbose  
