@@ -48,6 +48,8 @@ a line ``from salesforce import models`` and it is created by ``inspectdb`` or w
    It all works with all fields. It seems very useful with Text field (CharField in Django) and similar fields, Picklist
    (CharField with a "choice=") Lookup field (ForeignKey), all numeric fields and Checkbox (BooleanField).
 
+   DefaultedOnCreate(...) never works better with web forms than a normal default value because the special object is converted by web through a normal string to a normal value.
+
 -  **A comment from inspectdb after a field**
 
    - **# Reference to tables [...]**
