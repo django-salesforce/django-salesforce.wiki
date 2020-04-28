@@ -38,3 +38,11 @@ Campaign = Campaña (Spanish) (This could be eventually fixed by adding some con
 in Django registry if `django-allauth` is installed.
 
 This can be very easily fixed with django-salesforce >= 1.0 by writing `'salesforce.auth.SalesforceDb'` to `INSTALLED_APPS` instead of simple `'salesforce'` or by instructions in issue #212. (The conflict of django-allauth against many packages is a frequent issue, not specific to Salesforce.)
+
+**Q:** `AssertionError: Too complicated queryset.update(). Rewrite it by two querysets. See the wiki about errors`
+
+More complicated queries with related tables are supported only by evaluating the queryset before applying `.update()` or `.delete()` methods.
+Instead of `complicated_queryset.update(field_1=value1,...)` use a more verbose  
+`obj_list = list(complicated_queryset)`  
+`TheModel.objects.filter(pk__in=obj_list).update(...)`  
+This is because you can check easier the queryset result in development e.g. the length of the result that not too much or too few rows is selected or even exactly by `print(str(complicated_queryset.values('pk')))` to see a compiled where condition. Two requests used by these two commands are equally effective as `queryset.update()` because Salesforce requires first to get an exact list or primary keys of rows that should be updated or deleted.
