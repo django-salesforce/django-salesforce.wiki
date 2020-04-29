@@ -103,7 +103,7 @@ Compatibility with a local database and with web forms
 
 Models exported by ``inspectdb`` are optimized for the best compatibility with standard Salesforce. If you prefer more a compatibility with local non-Salesforce database then the following is important:
 
-Nothing is customized for Salesforce in forms because it seems that many simple workarounds exist.
+Nothing is customized in django.forms for Salesforce, because many simple workarounds exist.
 
 * The parameter ``sf_read_only=models.READ_ONLY`` can work easily with local databases. The field is set not editable for forms. A code to fill the field is necessary and the value is finally ignored if the object is saved to Salesforce. A Django implementation is well known for time-stamp fields like ``created_date``  and ``last_modified_date``.
 
