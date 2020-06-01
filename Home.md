@@ -2,6 +2,7 @@
 
 ### Wiki Contents
 
+- [Documents and Attachments](Documents-and-Attachments) - How to get binary blob data
 - [Empty strings in .filter() and .exclude()](Empty-strings-in-filters) - How to exclude empty strings in queries etc.
 - [Error messages](Error-messages) - How to understand some strange error messages
 - [Experimental Features](Experimental-Features) - dynamic authentization, multiple SF databases with Admin
