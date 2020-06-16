@@ -39,7 +39,7 @@ Authentication by a token from Salesforce DX CLI
  'salesforce': {
      'ENGINE': 'salesforce.backend',
      'USER': 'me@email.example.com',
-     'AUTH': 'salesforce.auth.SfdxOrgAuth',  # Take the auth data from the user connected to SFDX
+     'AUTH': 'salesforce.auth.SfdxOrgAuth',  # Take the auth data from a user connected to SFDX
  }
 ```
 It the user is logged out then a an exception is raised and a ``sfdc`` command is printed to the console how to login manually.
@@ -106,7 +106,7 @@ More requirements for the Connected App setting (more than for password auth):
 Settings:
 ``` python
    {...
-    # 'ENGINE', 'HOST', 'USER', 'CONSUMER_KEY', 'CONSUMER_SECRET' are the same as for password auth
+    # 'ENGINE', 'HOST', 'USER', 'CONSUMER_KEY', 'CONSUMER_SECRET' the same as for password auth
     'AUTH': 'salesforce.auth.RefreshTokenAuth',
     'REFRESH_TOKEN': '?',  # initially a question mark to get a refresh token then put it here
     }
