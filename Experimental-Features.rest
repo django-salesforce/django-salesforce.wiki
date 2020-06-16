@@ -101,6 +101,7 @@ Refresh Token Auth
 More requirements for the Connected App setting (more than for password auth):
 
 * "Selected OAuth Scopes": "api + "refresh_token" or "full"
+* CALLBACK_URL must be listed in "Callback URL" of the connected app setting
 * Manage / Policy / "Refresh Token Policy" should be "Refresh token is valid until revoked".
 
 Settings:
@@ -109,6 +110,7 @@ Settings:
     # 'ENGINE', 'HOST', 'USER', 'CONSUMER_KEY', 'CONSUMER_SECRET' the same as for password auth
     'AUTH': 'salesforce.auth.RefreshTokenAuth',
     'REFRESH_TOKEN': '?',  # initially a question mark to get a refresh token then put it here
+    # 'CALLBACK_URL': 'https://...',  # default CALLBACK_URL is the HOST url
     }
 ```
 
