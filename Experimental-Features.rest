@@ -103,11 +103,13 @@ More requirements for the Connected App setting (more than for password auth):
 * "Selected OAuth Scopes": "api + "refresh_token" or "full"
 * Manage / Policy / "Refresh Token Policy" should be "Refresh token is valid until revoked".
 
-Settings
+Settings:
 ``` python
-   {... # 'ENGINE', 'HOST', 'USER', 'CONSUMER_KEY', 'CONSUMER_SECRET' are the same as for password auth
+   {...
+    # 'ENGINE', 'HOST', 'USER', 'CONSUMER_KEY', 'CONSUMER_SECRET' are the same as for password auth
     'AUTH': 'salesforce.auth.RefreshTokenAuth',
-    'REFRESH_TOKEN': '?'}  # initially a question mark to get a refresh token then put the value here
+    'REFRESH_TOKEN': '?',  # initially a question mark to get a refresh token then put it here
+    }
 ```
 
 Customized Auth
