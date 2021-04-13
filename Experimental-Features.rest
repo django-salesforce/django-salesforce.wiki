@@ -1,6 +1,6 @@
 Models template
 ---------------
-It is useful to can update the latest field by introspection and still to restrict which fields are in the mode.
+It is useful to can update the latest field by introspection and still to restrict which fields are in the model.
 One possible solution are "models template". It is a models file from introspection by ``inspectdb`` where the line ``from salesforce import models`` is replaced by ``from salesforce import models_template as models`` and that file is usually renamed to ``models_template.py``. Then a very simple ``models.py`` can be created. ::
 ``` python
     from salesforce import models
