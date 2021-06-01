@@ -29,7 +29,7 @@ The same user can get a token for access restricted for different scopes. It is 
 
 Username and Password (default method)
 ......................................
-``"AUTH": "salesforcce.auth.SalesforcePasswordAuth"`` It is described in README.
+``"AUTH": "salesforce.auth.SalesforcePasswordAuth"`` It is described in README.
 The original use-case for django-salesforce assumed use of a single set of credentials with read-write access to all necessary objects. It requires the necessary CONSUMER_KEY and CONSUMER_SECRET and frequently also the security token appended to the PASSWORD.
 
 Authentication by a token from Salesforce DX CLI
