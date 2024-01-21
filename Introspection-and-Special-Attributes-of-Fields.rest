@@ -2,9 +2,9 @@ Special Attributes of Fields
 ----------------------------
 
 Some Salesforce fields can not be fully used without special attributes. You
-can see the most complete form in the output of ``inspectdb --database=salesforce``, especially if you run it with Django 5.0.
-
-Following examples could be in your module ``models.py`` that it starts with a line ``from salesforce import models`` and it is created by ``inspectdb`` or written manually. 
+can see the most complete form in the output of ``inspectdb --database=salesforce``.
+The following examples expect that they are located in a module ``models.py`` of your application and that it starts with
+a line ``from salesforce import models`` and it is created by ``inspectdb`` or written manually. 
 
 -  **sf_read_only=...** - Some fields require this special attributes to make the
    model writable:
@@ -18,9 +18,12 @@ Following examples could be in your module ``models.py`` that it starts with a l
 
      last_modified_date = models.DateTimeField(sf_read_only=models.READ_ONLY)
 
--  **db_default=models.DEFAULTED_ON_CREATE, blank=True**
-   "If no other value is specified when created, a default value is supplied." `[1] <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/access_for_fields.htm>`_
-   This default value can depend on many circumstances in Salesforce that can not be easily predicted by Django.
+-  **default=models.DEFAULTED_ON_CREATE**
+
+   - "``Defaulted on create`` If no other value is specified when created, a default value is supplied." `[1] <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/access_for_fields.htm>`_
+
+   That default value can depend on many circumstances in Salesforce that can not be predicted easily by Python.
+
    Therefore an object ``models.DEFAULTED_ON_CREATE`` is used that is replaced by a surrogate object of correct type
    and suitable value that will be finally also replaced by a real value be assigned by Salesforce. If the model is saved
    to a default non-salesforce database or if the new model is edited first by a web form then a value from the surrogate
