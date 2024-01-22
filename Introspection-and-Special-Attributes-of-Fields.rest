@@ -2,9 +2,9 @@ Special Attributes of Fields
 ----------------------------
 
 Some Salesforce fields can not be fully used without special attributes. You
-can see the most complete form in the output of ``inspectdb --database=salesforce``.
-The following examples expect that they are located in a module ``models.py`` of your application and that it starts with
-a line ``from salesforce import models`` and it is created by ``inspectdb`` or written manually. 
+can see the most complete form in the output of ``inspectdb --database=salesforce``, especially if you run it with Django 5.0.
+
+Following examples could be in your module ``models.py`` that it starts with a line ``from salesforce import models`` and it is created by ``inspectdb`` or written manually.
 
 -  **sf_read_only=...** - Some fields require this special attributes to make the
    model writable:
@@ -18,42 +18,35 @@ a line ``from salesforce import models`` and it is created by ``inspectdb`` or w
 
      last_modified_date = models.DateTimeField(sf_read_only=models.READ_ONLY)
 
--  **default=models.DEFAULTED_ON_CREATE**
+-  **db_default=models.DEFAULTED_ON_CREATE, blank=True**
 
    - "``Defaulted on create`` If no other value is specified when created, a default value is supplied." `[1] <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/access_for_fields.htm>`_
 
-   That default value can depend on many circumstances in Salesforce that can not be predicted easily by Python.
+   That default value can depend on many circumstances in Salesforce that can not be predicted easily by Django.
+   The most frequent examples of such default values are: ``name`` => a prefix that can contain a date or month plus a number | ``owner`` => current user | ``language`` => language of the current user etc. That works perfectly in Django 5.0 that supports a parameter
+   `db_default <https://docs.djangoproject.com/en/5.0/ref/models/fields/#db-default>`_.
 
    Therefore an object ``models.DEFAULTED_ON_CREATE`` is used that is replaced by a surrogate object of correct type
    and suitable value that will be finally also replaced by a real value be assigned by Salesforce. If the model is saved
    to a default non-salesforce database or if the new model is edited first by a web form then a value from the surrogate
-   object is used as a normal default.
+   object is used as a normal default. That works well also with forms. If you want to display that value you should refresh
+   the object from the database first similarly as Django admin does.
 
-   For example an ``owner`` field of an ``Account`` is assigned to the current Salesforce user or other user configured
-   by Salesforce. The field ``OwnerId`` is completely omitted in API request if the new object should be created
-   with that smart unknown default value. It doesn't work this way with a ``None`` value.::
+   **default==models.DEFAULTED_ON_CREATE** If you use an older Django 4.2 then a normal default value can be used and the object can be similarly saved,
+   but the problem is that it can not be easily used in a form because it is converted to string like '0' or '0.' or ''
+   and a default ForeignKey would be converted to a nonsense in an input form.
 
       owner = models.ForeignKey(User, on_delete=..., default=models.DEFAULTED_ON_CREATE)
 
-   Internal values created with a plain DEFAULTED_ON_CREATE are 0, 0., Decimal('0'), False, '' or date(1700, 1, 1),
-   the one that is right by the Field type. If these values are not suitable or if the right value is
-   known by introspection than a value is assigned by a class ``models.DefaultedOnCreate``::
+   Therefore it is usually better to use a normal default value in an old Django or to assign a value by your application.
+   In the following example the value will be assigned by Salesforce if the object is saved first or it will be converted
+   to a specified number if the object will be displayed first or saved to a non-salesforce database first.   
 
-      is_active = models.BooleanField(default=models.DefaultedOnCreate(True))
+      quantity = models.IntegerField(default=models.DefaultedOnCreate(1))
 
-   The value can be also a callable, similarly to a callable used as a normal default in Django.::
+----
 
-      from django.utils.timezone import now
-      class SomeModel(...):
-          timestamp = models.DateTimeField(default=models.DefaultedOnCreate(now))
-      
-   
-   It all works with all fields. It seems very useful with Text field (CharField in Django) and similar fields, Picklist
-   (CharField with a "choice=") Lookup field (ForeignKey), all numeric fields and Checkbox (BooleanField).
-
-   DefaultedOnCreate(...) never works better with web forms than a normal default value because the special object is converted by web through a normal string to a normal value.
-
--  **A comment from inspectdb after a field**
+-  **Comment in models from inspectdb at the end of field**
 
    - **# Reference to tables [...]**
      Some builtin foreign keys are references to more tables. The class of first
@@ -69,7 +62,7 @@ a line ``from salesforce import models`` and it is created by ``inspectdb`` or w
      This relationship is recognized only by cascade delete attribute as it is usual between builtin
      SF objects. Relations from custom objects are marked explicitly as primary
      or secondary master-detail by ``'0'`` or ``'1'`` instead of ``'*'``.
-     All cascade delete is done on the SFDC side, therefore they are exported with
+     All cascade deletes are done on the SFDC side, therefore they are exported with
      ``on_delete=models.DO_NOTHING``.
 
 
