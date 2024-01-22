@@ -72,7 +72,7 @@ Following examples could be in your module ``models.py`` that it starts with a l
    would be better for such fields is reported in Django <= 2.2 if
    a ForeignKey(... unique=True) field is in a model. In Django => 3.0 it is correctly recognized as a OneToOneField.
    It is expected that most of developers don't need these models until Salesforce allows to create such custom fields.
-   The OneToOneField is not tested and probably doesn't work.
+   OneToOneField is not tested and probably doesn't work.
 
 
 Running inspectdb
@@ -103,9 +103,7 @@ Nothing is customized in django.forms for Salesforce, because many simple workar
 
 * The parameter ``sf_read_only=models.READ_ONLY`` can work easily with local databases. The field is set not editable for forms. A code to fill the field is necessary and the value is finally ignored if the object is saved to Salesforce. A Django implementation is well known for time-stamp fields like ``created_date``  and ``last_modified_date``.
 
-* The parameters ``NOT_UPDATEABLE`` and ``NOT_CREATEABLE`` are less frequent and more complicated than READ_ONLY. In a web for they can be probably used like full editable or completely read-only.
-
-* Defaulted on create: It can be frequently simplified to a known normal default value that can be set by Django or a value evaluated by formula.
+* The parameters ``NOT_UPDATEABLE`` and ``NOT_CREATEABLE`` are less frequent than READ_ONLY and more complicated. In a web for they can be probably used like full editable or completely read-only.
 
 * If you only read the field, you can set ``sf_read_only=models.READ_ONLY``
 * If you don't need a "super-smart" Salesforce default value, you can set a normal ``default=some_value`` or
