@@ -40,11 +40,11 @@ The [Travis test configuration](django-salesforce/.travis.yml) relies on [encryp
 2. Push the new branch up to the origin
 
 ## Release an AGPL version
-(prerequisite: create a local branch `django-salesforce-agpl` from `django-salesforce-agpl/main`)
+(prerequisite: create a local branch `agpl-main` from `django-salesforce-agpl/main`)
 
 1. Check the release date in django-salesforce CHANGELOG.rst
-2. Merge `django-salesforce/main` into `django-salesforce-agpl`
+2. Merge `django-salesforce/main` into `agpl-main`
    A commit message can be e.g. " Merge remote-tracking branch 'django-salesforce/main' v5.0.2 into agpl-main"
 3. Check that no test is running in django-salesforce because the next step triggers a new test in the same Salesforce instance
-4. git push django-salesforce-agpl django-salesforce-agpl:main
+4. git push agpl-main django-salesforce-agpl:main
 5. Continue by step 3 like in django-salesforce release
