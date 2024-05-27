@@ -27,6 +27,14 @@ The [Travis test configuration](django-salesforce/.travis.yml) relies on [encryp
 6. Add PyPI release URL to draft release
 7. Publish release
 
+## Uploading a release to PyPI
+1. Configure `.pypirc` with PyPI credentials (these now use username `__token__` and an API token for the password)
+2. Ensure you have the installed latest versions of `pip`, `wheel`, and `twine`
+3. Make sure you've pulled the latest update to `main`
+4. Build a release with: `python setup.py sdist bdist_wheel`
+5. Upload the created files in `dist` with: `twine upload -r pypi dist/django-salesforce-5.0.2.tar.gz dist/django_salesforce-5.0.2-py3-none-any.whl`
+6. Confirm the release at: https://pypi.org/project/django-salesforce/
+
 ## Testing PRs
 1. Follow the "command-line instructions" in the PR
 2. Push the new branch up to the origin
