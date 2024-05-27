@@ -19,7 +19,7 @@ The [Travis test configuration](django-salesforce/.travis.yml) relies on [encryp
 
 
 ## Release steps
-1. Check the version number `in salesforce/__init__.py` and `CHANGELOG.rst`.
+1. Check the version number `in salesforce/__init__.py` and `CHANGELOG.rst` and the release date in CHANGELOG.rst.
 2. Add semantic version tag (`vX.Y.Z`) to final commit.
 3. Create draft GitHub release for the new tag.
 4. Upload release to PyPI
@@ -38,3 +38,13 @@ The [Travis test configuration](django-salesforce/.travis.yml) relies on [encryp
 ## Testing PRs
 1. Follow the "command-line instructions" in the PR
 2. Push the new branch up to the origin
+
+## Release an AGPL version
+(prerequisite: create a local branch `django-salesforce-agpl` from `django-salesforce-agpl/main`)
+
+1. Check the release date in django-salesforce CHANGELOG.rst
+2. Merge `django-salesforce/main` into `django-salesforce-agpl`
+   A commit message can be e.g. " Merge remote-tracking branch 'django-salesforce/main' v5.0.2 into agpl-main"
+3. Check that no test is running in django-salesforce because the next step triggers a new test in the same Salesforce instance
+4. git push django-salesforce-agpl django-salesforce-agpl:main
+5. Continue by step 3 like in django-salesforce release
