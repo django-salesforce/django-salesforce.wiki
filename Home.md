@@ -8,6 +8,7 @@
 - [Experimental Features](Experimental-Features) - dynamic authentization, multiple SF databases with Admin
 - [Foreign Key Support](Foreign-Key-Support) - queries based on fields of related tables, Many2Many relationships
 - [Introspection and Special Attributes of Fields](Introspection-and-Special-Attributes-of-Fields) - How to understand the database model exported by inspectdb and how to exactly describe Salesforce by the the model.
+- [Release cycle and Licenses](Release-cycle-and-Licenses)
 - [SalesforceModels used with local databases](SalesforceModels-used-with-local-databases)
 
 ### Useful issues links
