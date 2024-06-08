@@ -19,4 +19,4 @@ A special case are Long-Term Support versions (Django LTS). They are free only f
 
 If you prefer LTS deployments with security updates of Django but without updating django-salesforce then you can sponsor by $240 every two years and you get another key e.g. for 4.2 LTS, 5.0, 5.1.
 
-A sponsorship is essential to the sustainability of this project. The code asking for sponsorship can be shut down very easily or my colleague can remove it during LTS if for some unfortunate event my support cannot continue. Your contribution is important.
+A sponsorship is essential to the sustainability of this project. The code asking for sponsorship can be shut down very easily or my colleague can remove it officially completely and release probably the last version of django-salesforce if for some unfortunate event my support cannot continue. Your contribution is important.
