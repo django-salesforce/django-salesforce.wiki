@@ -17,6 +17,6 @@ Example: If you ask a key two months before 5.1 and you send $80 and nothing mor
 
 A special case are Long-Term Support versions (Django LTS). They are free only for 8 months of extended support. The rest requires to continue sponsoring and to update django-salesforce in the half of the LTS period or to start by a higher level of one-time sponsorship. Django 4.2 will be free between django-salesforce 5.1 and 5.2 (because I have promised it about 5.1 yet), preliminary until you update to Django 4.2.21. The version 5.2 TLS will be free immediately between 6.0 and 6.1 until approximately Django 5.2.15.
 
-If you prefer LTS deployments with security updates of Django but without updating django-salesforce then you can sponsor by $240 every two years and you get another key e.g. for 4.2 LTS, 5.0, 5.1.
+If you prefer LTS deployments with security updates of Django but without updating django-salesforce then you can sponsor by $240 every two years and you get another key for three version together e.g. 4.2, 5.0, 5.1.
 
 A sponsorship is essential to the sustainability of this project. The code asking for sponsorship can be shut down very easily or my colleague can remove it officially completely and release probably the last version of django-salesforce if for some unfortunate event my support cannot continue. Your contribution is important.
