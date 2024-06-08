@@ -8,7 +8,7 @@ The license code looks like
 
     DJSF_LICENSE_KEY = "Your Company / contact@email //Something.BASE64.encoded=="
 
-You add the key to Django settings similarly to other passwords. It is valid immediately and permanently for specified Django versions without anything would be checked on the internet. If you contribute regularly or contribute one-time again before the new minor django-salesforce is released then the key remains valid also in the new django-salesforce version for newer Django.
+You add the key to Django settings similarly to other passwords. (All spaces in the license key can be alternatively replaced by hyphens. That could be useful.) The key is valid immediately and permanently for specified Django versions. Nothing would be checked on the internet. If you contribute regularly or contribute one-time again before the new minor django-salesforce is released then the key remains valid also in the new django-salesforce version for newer Django.
 
 How to start:
 Your company can start to sponsor regularly by $10 or more or one-time $80 and you ask me by email [hynek@sdb.cz](mailto:hynek@sdb.cz). I will send you the key next day.
