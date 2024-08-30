@@ -1,8 +1,8 @@
-A new django-salesforce version X.Y is released usually shortly before the same new minor Django version X.Y. Some patch versions X.Y.Z are released before a new minor X.Y+1. A patch version is backward compatible. It can however add new features or it can remove some very old Django or Python versions after their end of life. (The last removed versions were e.g. 6 years old.)
+A new django-salesforce version X.Y is released usually shortly before the same new minor Django version X.Y. Some patch versions X.Y.Z are released before a new minor X.Y+1. Patch versions are backward compatible. They can however add new features or they can remove some very old versions of Django or Python after their end of life. (Versions removed recently were 6 years old.)
 
-A stable Django version requires the same or a higher django-salesforce minor version so that the compatibility has already been verified. Development versions Django X.Y+1.alpha/beta/rc can be tested with django-salesforce X.Y.
+A stable Django version requires the same django-salesforce minor version or higher. so that the compatibility has already been verified. New development Django versions can be tested with the previous django-salesforce, e.g. Django 5.1.alpha/beta/rc can be tested with django-salesforce 5.0.
 
-Always exists one Django version that is available buring its extended support period that can be freely used with django-salesforce under MIT license. The latest Django version that is still in mainstream Django support is available only with an enterprise license key or with the AGPL license. Long-Term Support Django versions (LTS) are explained below. All versions after end of life remain free naturarely.
+Exactly one Django version in its extended support period can be freely used with django-salesforce under MIT license. The latest Django version (that is in mainstream Django support) is available only with the enterprise license key or with the AGPL license. Long-Term Support Django versions (LTS) are explained below. All Django versions after end of life are free.
 
 The license code looks like
 
@@ -13,10 +13,10 @@ You add the key to Django settings similarly to other passwords. All spaces in t
 How to start:
 Your company can start to sponsor regularly by $10 or more or one-time $80 and you ask me by email [hynek@sdb.cz](mailto:hynek@sdb.cz). I will send you the key next day.
 
-Example: If you ask a key two months before 5.1 and you send $80 and nothing more then your key will be valid now for Django 5.0.x and all older and then for 5.1.x and all older
+Example: If you asked a key two months before 5.1 and you send one-time $80 then your key was used for Django 5.0.x and 4.2.x, now for 5.1.x and 4.2.
 
-A special case are Long-Term Support versions (Django LTS). They are free only for 8 months of extended support. The rest requires to continue sponsoring and to update django-salesforce in the half of the LTS period or to start by a higher level of one-time sponsorship. Django 4.2 will be free between django-salesforce 5.1 and 5.2 (because I have promised it about 5.1 yet), preliminary until you update to Django 4.2.21. The version 5.2 TLS will be free immediately between 6.0 and 6.1 until approximately Django 5.2.15.
+Long-Term Support versions (Django LTS) are a special case. They will be free for more than half of their life: for the first 8 months of extended support and the last 12 months. The rest of time requires a monthly sponsoring or a higher level of one-time sponsorship: The version 5.2 TLS will cost $240 at the beginning together with prepaid 6.0 and 6.1 or $160 in December 2025 also with 6.0 and 6.1 or $80 in August 2026 together with 6.1 (because 6.0 will be already free).
 
-If you prefer LTS deployments with security updates of Django but without updating django-salesforce then you can sponsor by $240 every two years and you get another key for three version together e.g. 4.2, 5.0, 5.1.
+Django version 4.2 LTS starts to be free with django-salesforce 5.2. Version Django 5.2 will be free with django-salesforce 6.0 until Django 5.2.15 or until you install Django > 5.2.15 released after at least until August 15, 2026, what happens later. It will be free again with django-salesforce 6.2.
 
-A sponsorship is essential to the sustainability of this project. The code asking for sponsorship can be shut down very easily or my colleague can remove it officially completely and release probably the last version of django-salesforce if for some unfortunate event my support cannot continue. Your contribution is important.
+Sponsorship is essential for sustainability of this project. <!-- The code asking for sponsorship can be shut down very easily or my colleague can remove it officially completely and release it as the last version of django-salesforce if for some unfortunate event I cannot continue. --> Your contribution is important.
