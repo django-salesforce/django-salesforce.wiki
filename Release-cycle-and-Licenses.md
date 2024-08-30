@@ -2,7 +2,7 @@ A new django-salesforce version X.Y is released usually shortly before the same 
 
 A stable Django version requires the same django-salesforce minor version or higher. so that the compatibility has already been verified. New development Django versions can be tested with the previous django-salesforce, e.g. Django 5.1.alpha/beta/rc can be tested with django-salesforce 5.0.
 
-Exactly one Django version in its extended support period can be freely used with django-salesforce under MIT license. The latest Django version (that is in mainstream Django support) is available only with the enterprise license key or with the AGPL license. Long-Term Support Django versions (LTS) are explained below. All Django versions after end of life are free.
+Exactly one Django version in its extended support period can be freely used with django-salesforce under MIT license. The latest Django version (that is in mainstream Django support) is available only with the enterprise license key or with the AGPL license. Long-Term Support Django versions (LTS) are explained below. All Django versions after end of life and all development versions are free.
 
 The license code looks like
 
