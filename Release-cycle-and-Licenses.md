@@ -15,7 +15,7 @@ Your company can start to sponsor regularly by $10 or more or one-time $80 and y
 
 Example: If you asked a key two months before 5.1 and you send one-time $80 then your key was used for Django 5.0.x and 4.2.x, now for 5.1.x and 4.2.
 
-Long-Term Support versions (Django LTS) are a special case. They will be free for more than half of their life: for the first 8 months of extended support and the last 12 months. The rest of time requires a monthly sponsoring or a higher level of one-time sponsorship: The version 5.2 TLS will cost $240 at the beginning together with prepaid 6.0 and 6.1 or $160 in December 2025 also with 6.0 and 6.1 or $80 in August 2026 together with 6.1 (because 6.0 will be already free).
+Long-Term Support versions (Django LTS) are a special case. They will be free for more than half of their life: for the first 8 months of extended support and the last 12 months. The rest of time requires a monthly sponsoring or a higher level of one-time sponsorship: The version 5.2 TLS will cost $240 at initially in April 2025 together with prepaid 6.0 and 6.1 or $160 in December 2025 also with 6.0 and 6.1 or $80 in August 2026 together with 6.1 (because 6.0 will be already free).
 
 Django version 4.2 LTS starts to be free with django-salesforce 5.2. Version Django 5.2 will be free with django-salesforce 6.0 until Django 5.2.15 or until you install Django > 5.2.15 released after at least until August 15, 2026, what happens later. It will be free again with django-salesforce 6.2.
 
