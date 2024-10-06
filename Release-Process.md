@@ -11,12 +11,13 @@ This process is largely handled by @philchristensen, who holds the credentials f
 It's worth noting that Phil should make sure that @hynekcer has these credentials as well. Perhaps after confirming this info with the next release.
 
 ## Testing steps
-The [Travis test configuration](django-salesforce/.travis.yml) relies on [encrypted environment variables](https://docs.travis-ci.com/user/environment-variables/#defining-encrypted-variables-in-travisyml) that can only be decrypted from the official django-salesforce travis account (accessible via GitHub authentication to Owners of the django-salesforce project). To run the tests successfully, just ensure new PR submissions are pushed as branches using the first part of the command-line instructions:
+The [GitHub Actions test configuration](/django-salesforce/django-salesforce/blob/main/.github/workflows/main.yml) relies on [secret environment variables](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/store-information-in-variables). To run the tests successfully, just ensure new PR submissions are pushed as branches using the first part of the command-line instructions:
 
-    git checkout -b hynekcer-django-2.2alpha origin/master
-    git pull https://github.com/hynekcer/django-salesforce hynekcer-django-2.2alpha
-    git push -u origin hynekcer-django-2.2alpha
+    git checkout -b hynekcer-django-4.2alpha origin/master
+    git pull https://github.com/hynekcer/django-salesforce hynekcer-django-4.2alpha
+    git push -u origin hynekcer-django-4.2alpha:actions-django-4.2alpha
 
+(Only one Salesforce test can run on the same database and wherefore tests are triggered only by branches "actions*" and "main".)
 
 ## Release steps
 1. Check the version number `in salesforce/__init__.py` and `CHANGELOG.rst` and the release date in CHANGELOG.rst.
