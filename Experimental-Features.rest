@@ -96,7 +96,7 @@ Another example is `Canvas Signed Request Authentication <https://developer.sale
 
 Refresh Token Auth
 ..................
-(prepared for v1.2) It can be used as a permanent authentication without password, valid until the refresh token is revoked.
+It can be used as a permanent authentication without password, valid until the refresh token is revoked.
 
 More requirements for the Connected App setting (more than for password auth):
 
