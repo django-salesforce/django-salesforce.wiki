@@ -22,12 +22,11 @@ Following examples could be in your module ``models.py``. It usually starts with
    - ``Defaulted on create`` "If no other value is specified when created, a default value is supplied." `[1] <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/access_for_fields.htm>`_
 
 
-   Those default values are assigned by Salesforce. The most frequent examples are: ``owner`` (usually the current user), ``language`` (language of the current user) ``name`` (a default name of a custom object that can be e.g. a prefix plus a serial number or a prefix plus a date) That default values can depend on many circumstances in Salesforce that can not be predicted easily by Django. That works fine in Django >= 5.0 that supports a parameter
+   That default value is assigned by Salesforce. The most frequent examples are: ``owner`` (usually the current user), ``language`` (language of the current user) ``name`` (a default name of a custom object, be e.g. a prefix plus an optional date plus a serial number). Such default values can depend on many circumstances in Salesforce that can not be predicted easily by Django. That works fine in Django >= 5.0 because it supports a parameter
    `db_default <https://docs.djangoproject.com/en/5.0/ref/models/fields/#db-default>`_.
    
-
    The object ``models.DEFAULTED_ON_CREATE`` is replaced internally by a surrogate object of a similar type
-   and impossible value that indicates that a final should be assigned by Salesforce. If the model is saved
+   and an impossible value that indicates that a final should be assigned by Salesforce. If the model is saved
    to a default non-salesforce database or if the new model is edited first by a web form then a value from the surrogate
    object is used as a normal default. That works well also with forms. If you want to display that value you should refresh
    the object from the database first similarly as Django admin does.
