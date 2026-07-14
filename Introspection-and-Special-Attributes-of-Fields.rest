@@ -22,7 +22,7 @@ Following examples could be in your module ``models.py``. It usually starts with
    - ``Defaulted on create`` "If no other value is specified when created, a default value is supplied." `[1] <https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/access_for_fields.htm>`_
 
 
-   The most frequent examples of such default values assigned by Salesforce are: ``owner`` (usually the current user), ``language`` (language of the current user) ``name`` (a default name of a custom object can be a prefix plus a serial number or a prefix plus a date) That works fine in Django >= 5.0 that supports a parameter
+   Those default values are assigned by Salesforce. The most frequent examples are: ``owner`` (usually the current user), ``language`` (language of the current user) ``name`` (a default name of a custom object can be a prefix plus a serial number or a prefix plus a date) That works fine in Django >= 5.0 that supports a parameter
    `db_default <https://docs.djangoproject.com/en/5.0/ref/models/fields/#db-default>`_.
    That default value can depend on many circumstances in Salesforce that can not be predicted easily by Django.
 
