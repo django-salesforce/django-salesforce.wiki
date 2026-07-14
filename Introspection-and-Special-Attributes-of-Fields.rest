@@ -2,7 +2,7 @@ Special Attributes of Fields
 ----------------------------
 
 Some Salesforce fields can not be fully used without special attributes. You
-can see the most complete form in the output of ``inspectdb --database=salesforce``, especially if you run it with Django 5.0.
+can see the most complete form in the output of ``inspectdb --database=salesforce``, especially if you run it with Django >= 5.0 and even more with Django >= 6.1.
 
 Following examples could be in your module ``models.py`` that it starts with a line ``from salesforce import models`` and it is created by ``inspectdb`` or written manually.
 
