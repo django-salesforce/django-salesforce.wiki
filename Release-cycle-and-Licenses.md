@@ -1,13 +1,13 @@
-The release cycle follows the minor releases of Django. Every specific Django version requires the same or higher django-salesforce minor version because almost every new Django required several non-trivial fixes in django-salesforce. That ensures that compatibility is verified. A new django-salesforce version X.Y should be released usually shortly before the same new minor Django version X.Y. Some patch versions X.Y.Z are released before a new minor X.Y+1. Patch versions are backward compatible, but they can add new features. Some very old versions of Django or Python that are beyond end of life could be removed in a patch version if it is necessary and expectable.
+The release cycle follows the minor releases of Django. Every specific Django version requires the same or higher django-salesforce minor version because almost every new Django requires several non-trivial fixes in django-salesforce. That ensures that compatibility is verified. A new django-salesforce version X.Y should be released usually shortly before the same new minor Django version X.Y. Some patch versions X.Y.Z are released before a new minor X.Y+1. Patch versions are backward compatible. They can add new features. Obsoleted versions of Django and Python that have exceeded their lifespan are never removed before the next minor version of django-salesforce, although they can be removed in a later patch version.
 
 ## Supported versions
 
-Exactly one Django version can be freely used with django-salesforce in the extended support period of Django under MIT license. (See the term "extended support" and its timeline in Django documentation in the chapter [Versions supported](https://www.djangoproject.com/download/#supported-versions). 
+All versions of Django supported by djangoproject.com are supported by django-salesforce. New versions are available with MIT license for sponsors or with django-salesforce-agpl with AGPL license for anybody. The previous Django version that already entered extended support is freely available. (See the term "extended support" and its timeline in Django documentation in the chapter [Versions supported](https://www.djangoproject.com/download/#supported-versions). LTS versions are free only for the first half of their very long extended support period. For example Django 5.2 LTS became freely available after the release django-salesforce 6.0 but only before Django 5.2.17 because Django 6.0 will became freely available approximately at the same time.
 The light blue areas in the following graph indicate the timeline which versions of Django are freely available with the current version of Django-salesforce under the MIT license. All versions are usable with the enterprise license code or under the AGPL license.
 
 ![django-salesforce-MIT-lic-free-usage](https://github.com/user-attachments/assets/c30905fb-d8a9-4ff8-9d44-e790267ec06f)
 
-Nothing is limited by time, only by the installed versions of software. The latest stable Django version is not free. The end of Django LTS is also not free. All development Django versions (alpha, beta, rc) and versions after end of life are free.
+Nothing is limited by time, only by the installed versions of software. All development Django versions (alpha, beta, rc) and versions after end of life are free.
 
 The license code looks like
 
