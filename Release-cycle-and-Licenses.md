@@ -14,11 +14,10 @@ The license key looks like
 
     DJSF_LICENSE_KEY = "Your-Company-/-contact@email-//Something.encoded=="
 
-You add the key to Django settings similarly to other passwords. It is valid immediately, permanently for specified Django versions. Nothing is checked on the internet about the validity. The license key can be disabled in a new django-salesforce if you stop to contribute monthly or if the promised period after a one-time sponsorship expires without early renewal.
+You add the key to Django settings similarly to other passwords. It is valid immediately, permanently for specified Django versions. Nothing is checked on the internet about validity. 
+The license key will be invalidated in a future version of django-salesforce once regular sponsorship ends, or if a one-time sponsorship is not followed later by a request for subsequent versions.
 
-How to start:
-Your company can start to sponsor regularly by $10 or more or one-time $80 and you ask me by email [hynek@sdb.cz](mailto:hynek@sdb.cz). I will send you the key next day.
-
-Example: If you send one-time $80 now (shortly before django-salesforce 6.0 or after the release) then you can use Django 6.0 and 5.2 <= 5.2.14. If you send $200 then your key is valid for whole 5.2 LTS and for 6.0 and future 6.1.
+Quickstart:
+Your company can start to sponsor monthly by $10 or one-time $80 for Django 6.1 or $200 for a LTS version plus two following short term versions. Then ask me by email [hynek@sdb.cz](mailto:hynek@sdb.cz). I will send you the key next day.
 
 Your sponsorship is essential for sustainability of this project. <!-- The code asking for sponsorship can be shut down very easily or my colleague can remove it officially completely and release it as the last version of django-salesforce if for some unfortunate event I cannot continue. -->
