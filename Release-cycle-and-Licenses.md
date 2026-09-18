@@ -8,7 +8,7 @@ The light blue areas in the following graph indicate the timeline which versions
 
 ![django-salesforce-MIT-lic-free-usage](https://github.com/user-attachments/assets/c30905fb-d8a9-4ff8-9d44-e790267ec06f)
 
-For example Django 5.2 LTS became freely available in django-salesforce 6.0 for Django <= 5.2.17. Django 6.0 will become freely available in django-salesforce 6.1. (approximately at the same time as Django 5.2.17 was released) Django 6.1 will be free in django-salesforce 6.2; Django 6.2 <=&nbsp;6.2.19 will be free in django-salesforce 2028 and also Django 5.2 LTS will become free again. Nothing is limited by time, only by the installed versions of software. All development Django versions (alpha, beta, rc) and versions after end of life are free. All versions are free also with the restrictive AGPL license.
+For example Django 5.2 LTS became freely available in django-salesforce 6.0 for Django <=&nbsp;5.2.17. Django 6.0 will become freely available in django-salesforce 6.1. (approximately at the same time as Django 5.2.17 was released) Django 6.1 will be free in django-salesforce 6.2; Django 6.2 <=&nbsp;6.2.19 will be free in django-salesforce 2028 and also Django 5.2 LTS will become free again. Nothing is limited by time, only by the installed versions of software. All development Django versions (alpha, beta, rc) and versions after end of life are free. All versions are free also with the restrictive AGPL license.
 
 The license key looks like
 
