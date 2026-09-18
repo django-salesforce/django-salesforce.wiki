@@ -2,19 +2,19 @@ The release cycle follows the minor releases of Django. Every specific Django ve
 
 ## Supported versions
 
-All versions of Django supported by djangoproject.com are supported by django-salesforce. The last Django versions are available with MIT permissive license for sponsors or by package django-salesforce-agpl with AGPL restrictive license for anybody. The previous Django version that already entered to extended support is freely available. (See the timelines of Django "extended support" in Django documentation, chapter [Versions supported](https://www.djangoproject.com/download/#supported-versions). LTS versions are free only for the first half of their very long extended support period. For example Django 5.2 LTS became freely available in django-salesforce 6.0 for Django <= 5.2.17. Django 6.0 will become freely available in django-salesforce 6.1. (approximately at the same time as Django 5.2.17 was released) Django 6.1 will be free in django-salesforce 6.2; Django 6.2 < 6.2.20 will be free in django-salesforce 2028 and also Django 5.2 LTS will become free again.
+All versions of Django supported by djangoproject.com are supported by django-salesforce. The last Django versions are available with MIT permissive license for sponsors or by package django-salesforce-agpl with AGPL restrictive license for anybody. The previous Django version that already entered to extended support is freely available. (See the timelines of Django "extended support" in Django documentation, chapter [Versions supported](https://www.djangoproject.com/download/#supported-versions). LTS versions are free only for the first half of their very long extended support period.
 
-The light blue areas in the following graph indicate the timeline which versions of Django are freely available with the current version of Django-salesforce under the MIT license. All versions are usable with the enterprise license code or under the AGPL license.
+The light blue areas in the following graph indicate the timeline which versions of Django are freely available with the current version of Django-salesforce under the MIT license. All versions are usable with the enterprise license key or under the AGPL license.
 
 ![django-salesforce-MIT-lic-free-usage](https://github.com/user-attachments/assets/c30905fb-d8a9-4ff8-9d44-e790267ec06f)
 
-Nothing is limited by time, only by the installed versions of software. All development Django versions (alpha, beta, rc) and versions after end of life are free.
+For example Django 5.2 LTS became freely available in django-salesforce 6.0 for Django <= 5.2.17. Django 6.0 will become freely available in django-salesforce 6.1. (approximately at the same time as Django 5.2.17 was released) Django 6.1 will be free in django-salesforce 6.2; Django 6.2 < 6.2.20 will be free in django-salesforce 2028 and also Django 5.2 LTS will become free again. Nothing is limited by time, only by the installed versions of software. All development Django versions (alpha, beta, rc) and versions after end of life are free. All versions are free also with the restrictive AGPL license.
 
-The license code looks like
+The license key looks like
 
     DJSF_LICENSE_KEY = "Your-Company-/-contact@email-//Something.encoded=="
 
-You add the key to Django settings similarly to other passwords. It is valid immediately and permanently for specified Django versions. Nothing is checked on the internet about the validity. A license key can be disabled in a new django-salesforce if you stop to contribute monthly or or if the promised period after a one-time sponsorship expires without early renewal.
+You add the key to Django settings similarly to other passwords. It is valid immediately, permanently for specified Django versions. Nothing is checked on the internet about the validity. The license key can be disabled in a new django-salesforce if you stop to contribute monthly or if the promised period after a one-time sponsorship expires without early renewal.
 
 How to start:
 Your company can start to sponsor regularly by $10 or more or one-time $80 and you ask me by email [hynek@sdb.cz](mailto:hynek@sdb.cz). I will send you the key next day.
